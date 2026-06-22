@@ -59,6 +59,17 @@
       ],
       "github": "https://github.com/serpapi/babyagent",
       "url": ""
+    },
+    {
+      "name": "Tricky Python Quiz",
+      "description": "Tricky Python Quiz is a quiz game about surprising edge cases, weird outputs, and tiny traps in Python that look obvious until they are not. Questions are adapted from the excellent wtfpython (https://github.com/satwikkansal/wtfpython) project.",
+      "tags": [
+        "python",
+        "game",
+        "open-source"
+      ],
+      "github": "https://github.com/adarshdigievo/tricky-python",
+      "url": "https://trickypython.adarshd.dev/"
     }
   ],
   "talks": [
