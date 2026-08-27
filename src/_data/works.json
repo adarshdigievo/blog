@@ -70,6 +70,28 @@
       ],
       "github": "https://github.com/adarshdigievo/tricky-python",
       "url": "https://trickypython.adarshd.dev/"
+    },
+    {
+      "name": "Conf Quiz",
+      "description": "Turn a PDF slide deck and a YAML file into an interactive conference presentation, with anonymous audience responses and live results.",
+      "tags": [
+        "python",
+        "presentation",
+        "open-source"
+      ],
+      "github": "https://github.com/adarshdigievo/conf-quiz",
+      "url": "https://adarshdigievo.github.io/conf-quiz/"
+    },
+    {
+      "name": "Pyoogle",
+      "description": "A Python-specific search engine for discovering high-quality articles, tutorials, release notes, and technical writing from the Planet Python ecosystem.",
+      "tags": [
+        "python",
+        "search",
+        "open-source"
+      ],
+      "github": "https://github.com/adarshdigievo/pyoogle",
+      "url": "https://pyoogle.com"
     }
   ],
   "talks": [
@@ -168,7 +190,7 @@
     {
       "title": "Goodbye GIL: Exploring the Free-threaded mode in Python",
       "description": "The session explores the free-threaded mode of CPython 3.13+. We demo and assess the impact on single-threaded vs multithreaded code and test the performance across CPU-bound and I/O-bound tasks, aiming to identify scenarios where free-threaded Python excels.",
-      "github": "https://github.com/adarshdigievo/pycon_jp_goodbye_gil_talk",
+      "github": "https://github.com/adarshdigievo/PyCon-AU-26---Goodbye-GIL",
       "conferences": [
         {
           "name": "Pycascades 2025",
@@ -181,6 +203,12 @@
           "month": "October 2025",
           "url": "https://2025.pycon.jp/ja/timetable/talk/KLCT8T",
           "youtube": "https://www.youtube.com/watch?v=Qa41zUOzZaU"
+        },
+        {
+          "name": "PyCon AU 2026",
+          "month": "August 2026",
+          "url": "https://2026.pycon.org.au/schedule/RQ7STH/",
+          "youtube": ""
         }
       ],
       "coSpeakers": []

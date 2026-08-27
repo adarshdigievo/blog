@@ -17,7 +17,7 @@ permalink: /works/
 
     {# ── Projects Tab ── #}
     <div class="works-panel" id="works-projects">
-      {% for project in works.projects %}
+      {% for project in works.projects | reverse %}
       <div class="works-card">
         <div class="works-card-header">
           <h2 class="works-card-title">{{ project.name }}</h2>
