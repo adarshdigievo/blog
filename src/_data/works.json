@@ -92,6 +92,17 @@
       ],
       "github": "https://github.com/adarshdigievo/pyoogle",
       "url": "https://pyoogle.com"
+    },
+    {
+      "name": "Chaathans",
+      "description": "A proactive coding workspace for the agents you already use (Codex, Claude Code and GitHub Copilot via the Agent Client Protocol). It watches your repositories, follows PR reviews, triages issues, drafts reviews and runs local experiments, while you decide what gets applied or posted.",
+      "tags": [
+        "python",
+        "ai",
+        "open-source"
+      ],
+      "github": "https://github.com/adarshdigievo/chaathans",
+      "url": "https://adarshdigievo.github.io/chaathans/"
     }
   ],
   "talks": [
