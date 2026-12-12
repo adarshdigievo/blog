@@ -3,7 +3,7 @@
   <div class="footer-inner">
     <div class="footer-social">
       {% for link in social %}
-      <a href="{{ link.url }}" title="{{ link.label }}" {% if link.url | string | truncate(4, false, '') == "http" %}target="_blank" rel="noopener"{% endif %}>
+      <a href="{{ link.url }}" title="{{ link.label }}" {% if link.url | string | truncate(4, false, '') == "http" %}target="_blank" rel="me noopener"{% endif %}>
         <i class="{{ link.icon }}"></i>
       </a>
       {% endfor %}

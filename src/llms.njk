@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 # {{ site.title }}
 
-> {{ site.description }}, focused on Python, AI, programming, and personal writing.
+> {{ site.description }}
 
 This file is a concise guide for language models and agents looking for the most useful resources on {{ site.url }}.
 
@@ -30,7 +30,7 @@ This file is a concise guide for language models and agents looking for the most
 ## Recent Posts
 
 {% for post in collections.allPosts | head(12) %}
-- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.autoExcerpt | default(site.description) | safe }}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.autoExcerpt | default(site.description) | safe }}{% if post.data.canonical_url %} (Originally published at {{ post.data.canonical_url }}; cite that URL.){% endif %}
 {% endfor %}
 
 ## Content Notes

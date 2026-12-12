@@ -1,12 +1,11 @@
 ---
 title:  Thread Safety in Python
+description: "Race conditions in multithreaded Python, shown with a counter, a singleton and print(), and how to fix them with locks and other synchronization primitives."
 date: 2023-09-25 19:00:11 +05:30
 categories: [Python, threading, GIL]
 tags: [python, gil, threading]     # TAG names should always be lowercase
 section: python
 ---
-
-# Thread Safety in Python
 
 Before getting started with Thread safety, let's look into race conditions.
 
@@ -474,6 +473,11 @@ Python 3.11 output:
 ```
 We can see that INPLACE_ADD opcode has been replaced with BINARY_OP in Python 3.11. I guess that the BINARY_OP is now a thread-safe operation.
 
+## Further Reading
+
+- [Thread Local Data in Python](/posts/thread-local-storage-in-python/): avoid sharing mutable state by giving each thread its own data.
+- [Python Thread Safety: Using a Lock and Other Techniques](/posts/thread-safety-real-python-tutorial/): my Real Python tutorial on synchronization primitives.
+- [Goodbye GIL - Exploring Free Threaded Python 3.14](/posts/exploring-free-threaded-python-314/): how multithreaded code performs without the GIL.
 
 ## References
 

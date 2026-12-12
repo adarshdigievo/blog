@@ -1,5 +1,6 @@
 ---
 title: Will AI Replace Junior Developers? I Asked Experts at Pycon US
+description: "I asked Guido van Rossum, Simon Willison, Samuel Colvin, Trey Hunner and other Python experts at PyCon US 2025 whether AI will replace developers."
 date: 2025-06-16 19:20:00 +05:30
 categories: [ Python, Pycon ]
 tags: [ python, events, pycon, ai ]     # TAG names should always be lowercase

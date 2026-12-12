@@ -1,5 +1,6 @@
 ---
 title: I have Joined SerpApi
+description: "I have joined SerpApi as a Python Developer Advocate. What SerpApi does and what I like about its async, remote and open-books culture."
 date: 2026-04-07 15:20:00 +05:30
 categories: [ Work ]
 tags: [ serpapi, devrel ]     # TAG names should always be lowercase

@@ -3,25 +3,27 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+{#- Generated from collections.all. A page is left out when it sets
+    `sitemap: false`, is noindex, or names another URL as canonical
+    (cross-posted articles). Tag pages are listed separately below. #}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for item in collections.all %}
+  {%- set robotsValue = item.data.robots or "" %}
+  {%- if item.data.sitemap !== false and not ("noindex" in robotsValue) and not item.data.canonical_url and not item.data.canonicalUrl %}
   <url>
-    <loc>{{ site.url }}/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    {%- if item.data.layout == "layouts/post.njk" %}
+    <lastmod>{{ (item.data.lastModified or item.date) | isoDate }}</lastmod>
+    {%- endif %}
   </url>
-  {%- for post in collections.allPosts %}
-  <url>
-    <loc>{{ site.url }}{{ post.url }}</loc>
-    <lastmod>{% if post.data.lastModified %}{{ post.data.lastModified | isoDate }}{% else %}{{ post.date | isoDate }}{% endif %}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  {%- endif %}
   {%- endfor %}
-  <url><loc>{{ site.url }}/python/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>{{ site.url }}/ai/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>{{ site.url }}/personal/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>{{ site.url }}/about/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>{{ site.url }}/tags/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>{{ site.url }}/categories/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>{{ site.url }}/archives/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  {#- Tag pages with a single post are thin, so only list tags with 2+ posts. #}
+  {%- for tag in collections.tagList %}
+  {%- if collections[tag] | size > 1 %}
+  <url>
+    <loc>{{ site.url }}/tags/{{ tag | slugify }}/</loc>
+  </url>
+  {%- endif %}
+  {%- endfor %}
 </urlset>

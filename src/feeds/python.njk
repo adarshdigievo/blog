@@ -22,7 +22,7 @@
     <link href="{{ site.url }}{{ post.url }}" rel="alternate" type="text/html"/>
     <id>{{ site.url }}{{ post.url }}</id>
     <published>{{ post.date | dateToRfc3339 }}</published>
-    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    <updated>{{ (post.data.lastModified or post.date) | dateToRfc3339 }}</updated>
     <content type="html"><![CDATA[{{ post.content | safe }}]]></content>
   </entry>
   {%- endfor %}

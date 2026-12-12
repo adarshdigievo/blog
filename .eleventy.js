@@ -221,7 +221,17 @@ module.exports = function (eleventyConfig) {
     return sections;
   });
 
-  // Note: eleventyComputed (autoExcerpt, lastModified) is in src/posts/posts.11tydata.js
+  // Shallow-merge objects; used to build JSON-LD conditionally in templates.
+  eleventyConfig.addFilter("merge", (obj, ...others) => Object.assign({}, obj, ...others));
+
+  // Serialize structured data for a <script type="application/ld+json"> block.
+  // JSON.stringify keeps values unescaped (no &quot; / &amp; entities) and
+  // escaping "<" prevents a value from closing the script element early.
+  eleventyConfig.addFilter("jsonld", (obj) =>
+    JSON.stringify(obj, null, 2).replace(/</g, "\\u003c")
+  );
+
+  // Note: eleventyComputed (autoExcerpt, lastModified, relatedPosts) is in src/posts/posts.11tydata.js
 
   // --- Config ---
   return {

@@ -1,12 +1,11 @@
 ---
 title:  Building a Python REPL Themed Portfolio Website
+description: "How I built adarshd.dev, a Python REPL-themed portfolio that runs Python in the browser with PyScript, Xterm.js and the code module's InteractiveInterpreter."
 date: 2023-08-17 15:00:11 +05:30
 categories: [Python, portfolio]
 tags: [python, metaprogramming, repl, portfolio]     # TAG names should always be lowercase
 section: python
 ---
-# Building a Python REPL Themed Portfolio Website
-
 
 Launched the initial version of my Python REPL-themed portfolio website (with an ASCII art photo gallery) 🚀.
 

@@ -25,12 +25,14 @@ rightSidebar: post
     </div>
     <h1 class="post-title">{{ title }}</h1>
     <div class="post-meta">
+      <span class="post-author">By <a href="/about/" rel="author">{{ site.author.name }}</a></span>
+      <span class="separator">·</span>
       <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
       <span class="separator">·</span>
       <span>{{ content | readingTime }}</span>
       {% if lastModified %}
       <span class="separator">·</span>
-      <span>Updated {{ lastModified | readableDate }}</span>
+      <span>Updated <time datetime="{{ lastModified | isoDate }}">{{ lastModified | readableDate }}</time></span>
       {% endif %}
       {% if canonicalUrl or canonical_url %}
       {% set canonicalHref = canonicalUrl or canonical_url %}
@@ -54,6 +56,17 @@ rightSidebar: post
       {% endfor %}
     </div>
   </footer>
+  {% endif %}
+
+  {% if relatedPosts and relatedPosts.length %}
+  <aside class="related-posts" aria-labelledby="related-posts-heading">
+    <h2 id="related-posts-heading" class="related-posts-heading">Related posts</h2>
+    <ul class="related-posts-list">
+      {% for related in relatedPosts %}
+      <li><a href="{{ related.url }}">{{ related.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
   {% endif %}
 
   <nav class="post-nav">

@@ -1,6 +1,7 @@
 ---
 layout: layouts/page.njk
 title: About
+description: "About Adarsh Divakaran: Python Developer Advocate at SerpApi, speaker at PyCon US, EuroPython and PyCascades, Microsoft MVP and author of Deep Dive Python."
 permalink: /about/
 ---
 

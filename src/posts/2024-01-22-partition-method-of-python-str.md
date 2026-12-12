@@ -1,5 +1,6 @@
 ---
 title: Partition method of Python strings
+description: "How str.partition() splits a string into exactly two parts around a separator, how it differs from split(), and the three-item tuple it always returns."
 date: 2024-01-22 16:55:00 +05:30
 categories: [Python, Snippets, str]
 tags: [python, str]     # TAG names should always be lowercase

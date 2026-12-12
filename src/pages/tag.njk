@@ -1,5 +1,6 @@
 ---
 layout: layouts/page.njk
+sitemap: false
 pagination:
   data: collections
   size: 1
@@ -17,6 +18,7 @@ pagination:
 permalink: "/tags/{{ tag | slugify }}/"
 eleventyComputed:
   title: "Tag: {{ tag }}"
+  description: "Posts tagged \"{{ tag }}\" on Adarsh Divakaran's blog about Python, AI and programming."
 ---
 
 <div class="post-list">
