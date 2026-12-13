@@ -26,17 +26,17 @@ rightSidebar: post
     <h1 class="post-title">{{ title }}</h1>
     <div class="post-meta">
       <span class="post-author">By <a href="/about/" rel="author">{{ site.author.name }}</a></span>
-      <span class="separator">·</span>
+      <span class="separator"></span>
       <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
-      <span class="separator">·</span>
+      <span class="separator"></span>
       <span>{{ content | readingTime }}</span>
       {% if lastModified %}
-      <span class="separator">·</span>
+      <span class="separator"></span>
       <span>Updated <time datetime="{{ lastModified | isoDate }}">{{ lastModified | readableDate }}</time></span>
       {% endif %}
       {% if canonicalUrl or canonical_url %}
       {% set canonicalHref = canonicalUrl or canonical_url %}
-      <span class="separator">·</span>
+      <span class="separator"></span>
       <a href="{{ canonicalHref }}" class="post-canonical-link" target="_blank" rel="canonical noopener">Originally published on {{ canonicalHref | domainName }}</a>
       {% endif %}
     </div>

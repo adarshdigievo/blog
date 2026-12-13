@@ -224,6 +224,17 @@ module.exports = function (eleventyConfig) {
   // Shallow-merge objects; used to build JSON-LD conditionally in templates.
   eleventyConfig.addFilter("merge", (obj, ...others) => Object.assign({}, obj, ...others));
 
+  // Newest date in a collection, counting a post's `updated` date
+  // (data.lastModified) as well as its publish date. The RSS plugin's
+  // getNewestCollectionItemDate reads only item.date, so a feed's <updated>
+  // would not move when an existing post is updated.
+  eleventyConfig.addFilter("newestContentDate", (items) => {
+    const times = (items || []).map((item) =>
+      new Date((item.data && item.data.lastModified) || item.date).getTime()
+    );
+    return times.length ? new Date(Math.max(...times)) : undefined;
+  });
+
   // Serialize structured data for a <script type="application/ld+json"> block.
   // JSON.stringify keeps values unescaped (no &quot; / &amp; entities) and
   // escaping "<" prevents a value from closing the script element early.
