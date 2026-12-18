@@ -8,10 +8,16 @@ module.exports = {
     // Set `updated: YYYY-MM-DD` in a post's front matter when its content
     // meaningfully changes. Git history is not used: bulk edits (front matter,
     // formatting) would otherwise mark every post as freshly updated.
+    // A bare date parses as midnight UTC, which can fall before a same-day
+    // publish time; an update that is not after publication is ignored so
+    // modified dates never precede datePublished (templates fall back to it).
     lastModified: function (data) {
       if (!data.updated) return null;
       const updated = new Date(data.updated);
-      return isNaN(updated) ? null : updated;
+      if (isNaN(updated)) return null;
+      const published = data.page && data.page.date ? new Date(data.page.date) : null;
+      if (published && updated <= published) return null;
+      return updated;
     },
     // Up to 3 posts sharing the most specific tags (rarer tags weigh more).
     relatedPosts: function (data) {
