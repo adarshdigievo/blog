@@ -1,28 +1,45 @@
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
 
 module.exports = {
   layout: "layouts/post.njk",
   eleventyComputed: {
     permalink: "{% if section == 'python' %}/posts/{{ page.fileSlug }}/{% else %}/{{ section }}/posts/{{ page.fileSlug }}/{% endif %}",
+    // Set `updated: YYYY-MM-DD` in a post's front matter when its content
+    // meaningfully changes. Git history is not used: bulk edits (front matter,
+    // formatting) would otherwise mark every post as freshly updated.
+    // A bare date parses as midnight UTC, which can fall before a same-day
+    // publish time; an update that is not after publication is ignored so
+    // modified dates never precede datePublished (templates fall back to it).
     lastModified: function (data) {
-      if (!data.page || !data.page.inputPath) return null;
-      try {
-        const filePath = data.page.inputPath;
-        const commitCount = execSync(
-          'git log --oneline -- "' + filePath + '"',
-          { encoding: "utf-8" }
-        ).trim().split("\n").filter(Boolean).length;
-        if (commitCount > 1) {
-          const lastMod = execSync(
-            'git log -1 --format="%ai" -- "' + filePath + '"',
-            { encoding: "utf-8" }
-          ).trim();
-          return new Date(lastMod);
-        }
-      } catch (e) {}
-      return null;
+      if (!data.updated) return null;
+      const updated = new Date(data.updated);
+      if (isNaN(updated)) return null;
+      const published = data.page && data.page.date ? new Date(data.page.date) : null;
+      if (published && updated <= published) return null;
+      return updated;
+    },
+    // Up to 3 posts sharing the most specific tags (rarer tags weigh more).
+    relatedPosts: function (data) {
+      const all = data.collections && data.collections.allPosts;
+      if (!all || !Array.isArray(data.tags)) return [];
+      const ownTags = data.tags.filter((t) => t !== "posts");
+      return all
+        .filter((p) => p.inputPath !== data.page.inputPath)
+        .map((p) => {
+          let score = 0;
+          (p.data.tags || []).forEach((t) => {
+            if (ownTags.includes(t)) {
+              const count = (data.collections[t] || []).length || 1;
+              score += 1 / count;
+            }
+          });
+          return { post: p, score };
+        })
+        .filter((r) => r.score > 0)
+        .sort((a, b) => b.score - a.score || b.post.date - a.post.date)
+        .slice(0, 3)
+        .map((r) => ({ url: r.post.url, title: r.post.data.title }));
     },
     previousPost: function (data) {
       var all = data.collections.allPosts;

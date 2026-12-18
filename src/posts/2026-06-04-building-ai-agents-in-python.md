@@ -1,5 +1,6 @@
 ---
 title: Building AI Agents in Python
+description: "Learn how AI agents work by building one in Python: LLMs, system prompts, context, memory, the agent loop, tool calling, MCP and skills."
 date: 2026-06-04 12:20:00 +05:30
 categories: [ AI ]
 tags: [ python, agents ]     # TAG names should always be lowercase

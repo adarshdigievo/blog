@@ -1,11 +1,25 @@
 {
   "title": "Blog | Adarsh Divakaran",
   "tagline": "💚 Python & 🍕",
-  "description": "Tech blog of Adarsh Divakaran",
+  "description": "Python internals, concurrency, AI agents and conference notes by Adarsh Divakaran, Python Developer Advocate at SerpApi and PyCon speaker.",
   "url": "https://blog.adarshd.dev",
   "author": {
     "name": "Adarsh Divakaran",
-    "email": "adarshdevamritham@gmail.com"
+    "email": "adarshdevamritham@gmail.com",
+    "jobTitle": "Python Developer Advocate",
+    "worksFor": {
+      "name": "SerpApi",
+      "url": "https://serpapi.com"
+    },
+    "twitter": "@adarshdigievo",
+    "sameAs": [
+      "https://adarshd.dev",
+      "https://github.com/adarshdigievo",
+      "https://www.linkedin.com/in/adarsh-d",
+      "https://x.com/adarshdigievo",
+      "https://speakerdeck.com/adarshd"
+    ],
+    "knowsAbout": ["Python", "Concurrency", "AI agents", "Backend development", "Metaprogramming"]
   },
   "avatar": "/assets/img/profile/avatar.jpg",
   "bookLink": "https://deepdivepython.com",

@@ -1,5 +1,6 @@
 ---
 title: Thread Local Data in Python
+description: "How threading.local() gives each Python thread its own data, a real-world example from the Peewee ORM, and how CPython implements thread-local storage."
 date: 2024-02-18 16:59:00 +05:30
 categories: [Python, Snippets, threading]
 tags: [python, threading]     # TAG names should always be lowercase
@@ -131,7 +132,7 @@ You should check if sharing these data across threads is actually needed.
 
 1. If sharing can be avoided, use thread-local storage to make the data specific to each thread.
 
-2. Otherwise, implement locks or other synchronization primitives to enforce thread safety.
+2. Otherwise, implement locks or other synchronization primitives to enforce thread safety (see [Thread Safety in Python](/posts/thread-safety-in-python/)).
 
 **Note**: Context variables from the [contextvars standard library module](https://docs.python.org/3.12/library/contextvars.html#module-contextvars) can be used as an alternative to `threading.local()`. They work with multithreading as well as asyncio to store context-specific information. In the case of asyncio programs, context variables allow each coroutine task to have its own set of variables isolated from other (asyncio) tasks.
 

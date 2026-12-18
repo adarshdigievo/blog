@@ -1,5 +1,6 @@
 ---
 title: Goodbye GIL - Exploring Free Threaded Python 3.14
+description: "Free-threaded vs default Python 3.14 benchmarks: single-threaded code is ~15% slower, I/O-bound code is unchanged, CPU-bound threads run ~3x faster."
 date: 2025-10-19 15:20:00 +05:30
 categories: [ GIL, Talk ]
 tags: [ python, stdlib, gil ]     # TAG names should always be lowercase
@@ -57,7 +58,8 @@ default-disabled) feature in future releases.
   exist. These extensions may not be thread-safe without the GIL, leading to potential crashes or data corruption.
 - Performance Overhead: Free-threaded builds may run single-threaded code
   slower. This is due to the need for additional locking mechanisms to ensure thread safety (since multiple threads will
-  be executing at a single point in time).
+  be executing at a single point in time). Race conditions in your own code still need locks; see
+  [Thread Safety in Python](/posts/thread-safety-in-python/).
 
 ## PEP 779 – Criteria for supported status for free-threaded Python:
 

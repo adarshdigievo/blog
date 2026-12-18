@@ -1,5 +1,6 @@
 ---
 title: When I met Guido van Rossum
+description: "My account of meeting Guido van Rossum at PyCascades 2023 in Vancouver, and his advice on how to become a CPython core developer."
 date: 2023-10-05 18:00:00 +05:30
 categories: [Python, Conferences]
 tags: [python, conferences, guido]     # TAG names should always be lowercase

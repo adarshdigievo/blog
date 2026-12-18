@@ -1,5 +1,6 @@
 ---
 title:  It is said that, in Python everything is an object. I took that literally.
+description: "Testing the saying 'in Python everything is an object' literally with isinstance(): ints, classes, lists, functions, exceptions, tracebacks and modules."
 date: 2023-07-26 22:27:11 +05:30
 categories: [Python, meta]
 tags: [python, metaprogramming, object]     # TAG names should always be lowercase

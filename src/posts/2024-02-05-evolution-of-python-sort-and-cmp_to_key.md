@@ -1,5 +1,6 @@
 ---
 title: Evolution of the `sort` in Python and the Role of `functools.cmp_to_key`
+description: "How sorting in Python moved from Python 2's cmp argument to key functions in Python 3, and how functools.cmp_to_key adapts old-style comparison functions."
 date: 2024-02-05 18:59:00 +05:30
 categories: [Python, Snippets, sort]
 tags: [python, sort]     # TAG names should always be lowercase

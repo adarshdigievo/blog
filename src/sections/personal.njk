@@ -1,6 +1,8 @@
 ---
 layout: layouts/base.njk
 rightSidebar: tags
+title: Personal
+description: "Personal posts by Adarsh Divakaran on career updates, developer advocacy and life as a Python developer and conference speaker."
 sectionTitle: Personal
 sectionSlug: personal
 sectionFeedUrl: /personal/feed.xml
@@ -37,7 +39,7 @@ permalink: /personal/
     </h2>
     <div class="post-card-meta">
       <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
-      <span class="separator">·</span>
+      <span class="separator"></span>
       <span>{{ post.content | readingTime }}</span>
     </div>
     {% if post.data.tags %}

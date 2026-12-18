@@ -1,5 +1,6 @@
 ---
 title: Vibe Coding with Junie - JetBrains AI Coding Agent
+description: "Building Pyzlides, a slides-as-code Python library, entirely with JetBrains' Junie AI coding agent: setup, prompts, settings and tips for AI-assisted coding."
 date: 2025-08-05 18:20:00 +05:30
 categories: [ Pycharm, Projects ]
 tags: [ python, junie, pycharm, ai, vibecode ]     # TAG names should always be lowercase
@@ -14,7 +15,7 @@ entirely as code. Interestingly, there are zero lines of code written by me; the
 I started using PyCharm IDE back in 2019 for my work, and I've been hooked on it ever since. Since then, I've explored
 other AI-powered IDEs like Cursor and Windsurf, actively experimenting with each new release to see what they offer.
 
-At PyCon US this year, I got to meet the JetBrains PyCharm team in person. They gave me a quick demo of Junie, and I
+At [PyCon US this year](/posts/pycon-us-ai-and-future-of-programming/), I got to meet the JetBrains PyCharm team in person. They gave me a quick demo of Junie, and I
 knew immediately I wanted to give it a shot.
 
 Below, I'll share the detailed steps I took while developing Pyzlides, along with a few tips on making the most of

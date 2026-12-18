@@ -968,6 +968,8 @@ body.sidebar-hidden .sidebar-show-toggle { display: flex; }
 
 .separator { color: var(--date-text); }
 .separator::before { content: "\00b7"; }
+.post-author a { color: var(--link); text-decoration: none; }
+.post-author a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .post-canonical-link { color: var(--link); text-decoration: none; }
 .post-canonical-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1751,6 +1753,36 @@ body.nav-open { overflow: hidden; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Related posts */
+.related-posts {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+.related-posts-heading {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+.related-posts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.related-posts-list a {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.related-posts-list a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ==========================================================================
    Heading Copy Link

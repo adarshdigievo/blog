@@ -1,5 +1,6 @@
 ---
 title: List from Typing module is inheritable
+description: "TIL: you can subclass typing.List like the builtin list. Spotted in SQLAlchemy's source, here is why it works and what CPython's typing module does behind it."
 date: 2023-12-20 11:55:00 +05:30
 categories: [Python, TIL, List, Typing]
 tags: [python, til, list, typing]     # TAG names should always be lowercase
